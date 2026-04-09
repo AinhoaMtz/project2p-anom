@@ -1,0 +1,165 @@
+/* ── Reset ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  background: #b01010;
+  color: #d0d8f0;
+}
+
+/* Canvas fixed full-screen behind GUI */
+#gfx-main {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+  cursor: grab;
+  z-index: 0;
+}
+#gfx-main:active { cursor: grabbing; }
+
+/* GUI overlay — single right panel */
+#gui {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Single panel */
+#panel-right {
+  pointer-events: all;
+  width: 280px;
+  height: 100vh;
+  background: rgba(30, 4, 66, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding: 16px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #334 transparent;
+}
+
+/* Title */
+.gui-title {
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: #ffffff; margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Sections */
+.gui-section {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 10px 0 8px;
+}
+
+.gui-label {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.10em;
+  color: #567; margin-bottom: 6px;
+}
+
+/* Inspector title (selected object name) */
+.inspector-title {
+  font-size: 11px; font-weight: 600;
+  color: #8aaad0; margin-bottom: 2px;
+}
+
+.gui-hint {
+  font-size: 10px; color: #3a4a60;
+  line-height: 1.6; letter-spacing: 0.03em;
+}
+
+/* Buttons */
+button {
+  padding: 5px 8px;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 5px;
+  background: rgba(255,255,255,0.04);
+  color: #7a9ccc;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+button:hover  { background: rgba(80,140,255,0.14); color: #b8d0f8; border-color: rgba(80,140,255,0.30); }
+button.active { background: rgba(74,158,255,0.22); color: #cce0ff; border-color: rgba(74,158,255,0.55); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+.btn-row button { flex: 1 1 auto; }
+
+/* Object list */
+#object-list {
+  display: flex; flex-direction: column; gap: 3px;
+  margin-bottom: 4px;
+  max-height: 110px; overflow-y: auto;
+  scrollbar-width: thin;
+}
+.obj-list-btn {
+  width: 100%; text-align: left;
+  padding: 5px 8px; font-size: 11px; border-radius: 4px;
+}
+
+/* Remove button */
+#btn-remove { color: #c66; border-color: rgba(200,80,80,0.25); background: rgba(200,60,60,0.07); }
+#btn-remove:hover { background: rgba(200,60,60,0.18); border-color: rgba(200,80,80,0.45); color: #f99; }
+
+/* Mode description */
+.mode-desc {
+  font-size: 10px; line-height: 1.55;
+  color: #567; min-height: 26px; padding: 3px 0 0;
+}
+
+/* Sliders */
+.slider-row { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+.slider-label {
+  font-size: 10px; color: #7a8faa;
+  width: 76px; flex-shrink: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.slider-row input[type="range"] {
+  flex: 1; accent-color: #4a9eff;
+  height: 3px; cursor: pointer; min-width: 0;
+}
+.slider-val {
+  font-size: 10px; color: #8aaad0;
+  width: 34px; text-align: right;
+  font-variant-numeric: tabular-nums; flex-shrink: 0;
+}
+
+/* Color rows */
+.color-row {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 11px; color: #7a8faa;
+}
+.color-row input[type="color"] {
+  width: 38px; height: 22px;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 4px; cursor: pointer;
+  background: none; padding: 1px;
+}
+
+/* File input */
+.file-input {
+  font-size: 10px; color: #68a;
+  width: 100%; cursor: pointer; margin-top: 2px;
+}
+
+/* Checkbox */
+.checkbox-row {
+  display: flex; align-items: center;
+  gap: 7px; font-size: 11px;
+  color: #7a8faa; cursor: pointer; margin-top: 4px;
+}
+.checkbox-row input { accent-color: #4a9eff; }
